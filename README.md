@@ -38,6 +38,26 @@ Generate the static site HTML files:
 pnpm generate
 ```
 
+## Testing
+
+Run the component tests:
+
+```bash
+pnpm test
+```
+
+Check the generated static site (generate it first):
+
+```bash
+pnpm generate
+pnpm test:build
+```
+
+GitHub Actions runs lint and both sets of tests on pull requests
+(`.github/workflows/ci.yaml`). The deploy workflow runs the same checks first
+and only deploys if they pass. To stop a failing pull request being
+merged, mark the `test` check as required in the repository's branch settings.
+
 ## Deployment
 
 Deployment is handled through GitHub Actions where the site is statically built and hosted on GitHub pages.

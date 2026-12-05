@@ -9,8 +9,8 @@
       </h1>
 
       <p class="hero-block__header__bio">
-        I'm a software engineer with 8+ years of experience building mobile and web apps that deliver 
-        real value.
+        I'm a software engineer with 8+ years of experience building mobile and
+        web apps that deliver real value.
       </p>
 
       <p class="hero-block__header__bio">
@@ -32,8 +32,7 @@
   </section>
 </template>
 
-<script setup>
-</script>
+<script setup></script>
 
 <style lang="scss" scoped>
 .hero-block {

@@ -11,7 +11,9 @@
     "lint": "pnpm lint:eslint && pnpm lint:prettier",
     "lint:eslint": "eslint .",
     "lint:prettier": "prettier . --check",
-    "lintfix": "eslint . --fix && prettier --write --list-different ."
+    "lint:fix": "eslint . --fix && prettier --write --list-different .",
+    "test": "vitest run --project nuxt",
+    "test:build": "vitest run --project build"
   },
   "dependencies": {
     "@nuxt/eslint": "1.16.0",
@@ -23,8 +25,12 @@
   },
   "packageManager": "pnpm@11.9.0",
   "devDependencies": {
+    "@nuxt/test-utils": "^4.4.0",
+    "@vue/test-utils": "^2.6.0",
+    "happy-dom": "^21.0.4",
     "prettier": "^3.9.5",
     "sass": "^1.101.0",
-    "typescript": "^7.0.2"
+    "typescript": "^6.0.3",
+    "vitest": "^5.1.2"
   }
 }
