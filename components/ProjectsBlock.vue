@@ -42,7 +42,7 @@ const projects = computed(() => [
     description: 'Live theme park wait times web app - built in NextJS.',
     imageUrl:
       'https://res.cloudinary.com/samcarty/image/upload/c_scale,h_360/v1753220444/park-times-logo_jkyimk.png',
-    url: 'https://parks.samcarty.com',
+    url: 'https://parktimes.co',
   },
   {
     name: 'Find Others',
@@ -73,7 +73,6 @@ const projects = computed(() => [
       'Co-developed a memorial for all those lost to COVID-19 and put a face and story to every number.',
     imageUrl:
       'https://res.cloudinary.com/samcarty/image/upload/c_scale,h_360/v1658076799/portfolio/chrome_GwGLQ8o5TA_uakrjv.png',
-    url: 'https://thecovid.memorial',
   },
 ])
 </script>
