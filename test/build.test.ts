@@ -34,9 +34,24 @@ describe('generated Astro site', () => {
     expect(html).toContain('Find Others')
 
     // Contact links
-    expect(html).toContain('mailto:me@samcarty.com')
-    expect(html).toContain('https://www.linkedin.com/in/sam-carty-234923111/')
-    expect(html).toContain('https://github.com/SamCarty')
+    expect(html).toContain('<a href="mailto:me@samcarty.com">')
+    expect(html).toContain(
+      '<a href="https://www.linkedin.com/in/sam-carty-234923111/" target="_blank" rel="noopener">',
+    )
+    expect(html).toContain(
+      '<a href="https://github.com/SamCarty" target="_blank" rel="noopener">',
+    )
+
+    // External project links open in a new tab
+    expect(html).toContain(
+      '<a href="https://apps.apple.com/gb/app/ontime-live-train-times/id6762378038" target="_blank" rel="noopener">',
+    )
+    expect(html).toContain(
+      '<a href="https://play.google.com/store/apps/details?id=com.zarg.ontime" target="_blank" rel="noopener">',
+    )
+    expect(html).toContain(
+      '<a href="https://parktimes.co" target="_blank" rel="noopener">',
+    )
   })
 
   it('publishes bundled client script, variable font, and static subsites', () => {

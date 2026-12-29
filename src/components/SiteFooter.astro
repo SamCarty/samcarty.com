@@ -20,7 +20,9 @@ const { contactPrefix, email, socialLinks } = Astro.props
     </p>
     <div class="link-row" data-orb-mask>
       {socialLinks.map((link) => (
-        <a href={link.href}>{link.label}</a>
+        <a href={link.href} target="_blank" rel="noopener">
+          {link.label}
+        </a>
       ))}
     </div>
   </div>

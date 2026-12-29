@@ -27,7 +27,9 @@ const { title, status, statusNote, links, SummaryContent } = Astro.props
   {links.length > 0 ? (
     <div class="link-row" data-orb-mask>
       {links.map((link) => (
-        <a href={link.href}>{link.label}</a>
+        <a href={link.href} target="_blank" rel="noopener">
+          {link.label}
+        </a>
       ))}
     </div>
   ) : (
