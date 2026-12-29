@@ -27,6 +27,8 @@ const projects = defineCollection({
     status: z.enum(['open', 'soon']),
     statusNote: z.string().optional(),
     links: z.array(linkSchema).default([]),
+    secondaryLinksLabel: z.string().optional(),
+    secondaryLinks: z.array(linkSchema).default([]),
   }),
 })
 

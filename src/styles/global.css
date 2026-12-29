@@ -134,6 +134,7 @@
   .link-row {
     display: flex;
     flex-wrap: wrap;
+    align-items: baseline;
     column-gap: 1.75rem;
     row-gap: 0;
 
@@ -141,6 +142,19 @@
       display: inline-flex;
       align-items: center;
       min-block-size: var(--touch-target);
+    }
+  }
+
+  .secondary-links {
+    font-size: 0.85em;
+    color: var(--color-muted);
+  }
+
+  .link-secondary {
+    text-decoration-color: color-mix(in srgb, currentColor 50%, transparent);
+
+    &:hover {
+      text-decoration-color: var(--color-accent);
     }
   }
 

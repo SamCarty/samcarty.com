@@ -11,10 +11,20 @@ interface Props {
   status: 'open' | 'soon'
   statusNote?: string
   links: ProjectLink[]
+  secondaryLinksLabel?: string
+  secondaryLinks?: ProjectLink[]
   SummaryContent: AstroComponentFactory
 }
 
-const { title, status, statusNote, links, SummaryContent } = Astro.props
+const {
+  title,
+  status,
+  statusNote,
+  links,
+  secondaryLinksLabel,
+  secondaryLinks = [],
+  SummaryContent,
+} = Astro.props
 ---
 
 <article class="project-card">
@@ -24,13 +34,32 @@ const { title, status, statusNote, links, SummaryContent } = Astro.props
   <div class="project-summary" data-orb-mask>
     <SummaryContent />
   </div>
-  {links.length > 0 ? (
+  {links.length > 0 || secondaryLinks.length > 0 ? (
     <div class="link-row" data-orb-mask>
       {links.map((link) => (
         <a href={link.href} target="_blank" rel="noopener">
           {link.label}
         </a>
       ))}
+      {secondaryLinks.length > 0 && (
+        <span class="secondary-links">
+          {secondaryLinksLabel && `${secondaryLinksLabel} `}
+          {secondaryLinks.map((link, index) => (
+            <>
+              {index > 0 &&
+                (index === secondaryLinks.length - 1 ? ' and ' : ', ')}
+              <a
+                class="link-secondary"
+                href={link.href}
+                target="_blank"
+                rel="noopener"
+              >
+                {link.label}
+              </a>
+            </>
+          ))}
+        </span>
+      )}
     </div>
   ) : (
     statusNote && (

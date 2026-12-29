@@ -44,10 +44,13 @@ describe('generated Astro site', () => {
 
     // External project links open in a new tab
     expect(html).toContain(
-      '<a href="https://apps.apple.com/gb/app/ontime-live-train-times/id6762378038" target="_blank" rel="noopener">',
+      '<a href="https://getontime.uk" target="_blank" rel="noopener">',
     )
     expect(html).toContain(
-      '<a href="https://play.google.com/store/apps/details?id=com.zarg.ontime" target="_blank" rel="noopener">',
+      '<a class="link-secondary" href="https://apps.apple.com/gb/app/ontime-live-train-times/id6762378038" target="_blank" rel="noopener">',
+    )
+    expect(html).toContain(
+      '<a class="link-secondary" href="https://play.google.com/store/apps/details?id=com.zarg.ontime" target="_blank" rel="noopener">',
     )
     expect(html).toContain(
       '<a href="https://parktimes.co" target="_blank" rel="noopener">',

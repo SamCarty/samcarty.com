@@ -58,6 +58,8 @@ const renderedExperience = await Promise.all(
               status={entry.data.status}
               statusNote={entry.data.statusNote}
               links={entry.data.links}
+              secondaryLinksLabel={entry.data.secondaryLinksLabel}
+              secondaryLinks={entry.data.secondaryLinks}
               SummaryContent={Content}
             />
           ))}
