@@ -19,6 +19,9 @@ describe('generated Astro site', () => {
     )
     expect(html).toMatch(/<meta property="og:title" content="[^"]+"/)
     expect(html).toMatch(/<meta property="og:description" content="[^"]+"/)
+    expect(html).toContain(
+      '<meta property="og:image" content="https://samcarty.com/og-image.png">',
+    )
 
     // DOM hooks required by src/scripts/ambient-track.ts
     expect(html).toContain('data-ambient-stage')
@@ -60,6 +63,7 @@ describe('generated Astro site', () => {
       'favicon-32px.png',
       'favicon-192px.png',
       'apple-touch-icon.png',
+      'og-image.png',
     ]) {
       expect(existsSync(join(distDir, staticPath)), staticPath).toBe(true)
     }
