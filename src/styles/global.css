@@ -215,8 +215,33 @@
   .site-footer {
     display: flex;
     flex-direction: column;
+    align-items: flex-start;
     gap: clamp(1.875rem, 3.4vw, 3.75rem);
     padding-block-start: var(--section-space);
+  }
+
+  .footer-mark {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: var(--touch-target);
+    min-inline-size: var(--touch-target);
+    color: var(--color-muted);
+    opacity: 0.7;
+    text-decoration: none;
+    transition:
+      color 180ms ease,
+      opacity 180ms ease;
+
+    &:hover {
+      color: var(--color-accent);
+      opacity: 1;
+    }
+  }
+
+  .footer-mark-icon {
+    display: block;
+    block-size: 1.875rem;
+    inline-size: auto;
   }
 
   .contact-block {
@@ -244,6 +269,14 @@
     font-weight: 500;
     color: var(--color-accent);
     letter-spacing: 0.04em;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @layer base {
+    html {
+      scroll-behavior: smooth;
+    }
   }
 }
 

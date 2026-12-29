@@ -1,4 +1,6 @@
 ---
+import BrandMark from './BrandMark.astro'
+
 interface SocialLink {
   label: string
   href: string
@@ -26,4 +28,7 @@ const { contactPrefix, email, socialLinks } = Astro.props
       ))}
     </div>
   </div>
+  <a class="footer-mark" href="#top" aria-label="Back to top" data-orb-mask>
+    <BrandMark class="footer-mark-icon" />
+  </a>
 </footer>
