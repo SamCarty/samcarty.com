@@ -34,7 +34,7 @@ describe('generated Astro site', () => {
     }
   })
 
-  it('publishes bundled assets and static subsites', () => {
+  it('publishes bundled assets and static files', () => {
     const assetsDir = join(distDir, '_astro')
     const assets = readdirSync(assetsDir)
 
@@ -51,11 +51,6 @@ describe('generated Astro site', () => {
       '.nojekyll',
       'robots.txt',
       'favicon.ico',
-      'ontime/index.html',
-      'codenamemachine/index.html',
-      'codenamemachine/js/generate.js',
-      'codenamemachine/res/ListOfNouns.txt',
-      'codenamemachine/res/ListOfVerbs.txt',
     ]) {
       expect(existsSync(join(distDir, staticPath)), staticPath).toBe(true)
     }

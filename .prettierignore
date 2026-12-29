@@ -1,6 +1,4 @@
 dist/
 .astro/
 node_modules/
-public/codenamemachine/
-public/ontime/
 package-lock.json
