@@ -65,8 +65,8 @@ function readThemeColors(element: HTMLElement): ThemeColors {
   return {
     accent: styles.getPropertyValue('--color-accent').trim() || '#f2cf63',
     background: styles.getPropertyValue('--color-bg').trim() || '#1b1c1f',
-    rail: styles.getPropertyValue('--color-rail').trim() || '#3f4147',
-    sleeper: styles.getPropertyValue('--color-sleeper').trim() || '#34363b',
+    rail: styles.getPropertyValue('--color-rail').trim() || '#545760',
+    sleeper: styles.getPropertyValue('--color-sleeper').trim() || '#454850',
   }
 }
 
@@ -155,9 +155,9 @@ function measureTrackGeometry(
     axisX: Math.round(stations[0].x - horizontalInset),
     startY: stations[0].y,
     endY: stageHeight,
-    railHalfGap: isCompact ? 2.5 : 4,
-    sleeperSpacing: isCompact ? 9 : 12,
-    stationRadius: isCompact ? 4.5 : 6.5,
+    railHalfGap: isCompact ? 3.5 : 5.5,
+    sleeperSpacing: isCompact ? 10 : 13,
+    stationRadius: isCompact ? 6.5 : 9.5,
     stations,
   }
 }
@@ -181,8 +181,8 @@ function buildOrbField(
       const x = col * GRID_SPACING + xOffset
       const overlapsTrack =
         track !== null &&
-        Math.abs(x - track.axisX) < 17 &&
-        y > track.startY - 20
+        Math.abs(x - track.axisX) < track.railHalfGap + 15 &&
+        y > track.startY - 22
 
       let opacityScale = 1
       if (overlapsTrack) {
@@ -301,7 +301,7 @@ export function mountAmbientTrack(
     }
 
     // Twin vertical rails
-    ctx.lineWidth = 1
+    ctx.lineWidth = 1.5
     ctx.strokeStyle = colors.rail
     ctx.beginPath()
     ctx.moveTo(track.axisX - track.railHalfGap, track.startY)
@@ -311,7 +311,7 @@ export function mountAmbientTrack(
     ctx.stroke()
 
     // Horizontal railway sleepers with interactive accent illumination
-    const sleeperReach = track.railHalfGap + 3
+    const sleeperReach = track.railHalfGap + 3.5
     for (let y = track.startY; y < track.endY; y += track.sleeperSpacing) {
       const glow = sleeperGlow(y)
       ctx.beginPath()
@@ -322,7 +322,7 @@ export function mountAmbientTrack(
       ctx.stroke()
 
       if (glow > 0.004) {
-        ctx.globalAlpha = glow * 0.8
+        ctx.globalAlpha = glow * 0.9
         ctx.strokeStyle = colors.accent
         ctx.stroke()
       }
@@ -339,14 +339,14 @@ export function mountAmbientTrack(
       ctx.beginPath()
       const drawRadius = station.isOpen
         ? track.stationRadius
-        : track.stationRadius - 0.75
+        : track.stationRadius - 1
       ctx.arc(track.axisX, station.y, drawRadius, 0, Math.PI * 2)
 
       if (station.isOpen) {
         ctx.fillStyle = colors.accent
         ctx.fill()
       } else {
-        ctx.lineWidth = 1.5
+        ctx.lineWidth = 2
         ctx.strokeStyle = colors.accent
         ctx.stroke()
       }
