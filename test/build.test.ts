@@ -14,6 +14,11 @@ describe('generated Astro site', () => {
     expect(html).toMatch(/<html[^>]*lang="en"/)
     expect(html).toMatch(/<title>[^<]+<\/title>/)
     expect(html).toMatch(/<meta name="description" content="[^"]+"/)
+    expect(html).toContain(
+      '<link rel="canonical" href="https://samcarty.com/">',
+    )
+    expect(html).toMatch(/<meta property="og:title" content="[^"]+"/)
+    expect(html).toMatch(/<meta property="og:description" content="[^"]+"/)
 
     // DOM hooks required by src/scripts/ambient-track.ts
     expect(html).toContain('data-ambient-stage')

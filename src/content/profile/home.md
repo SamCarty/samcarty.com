@@ -1,6 +1,6 @@
 ---
 seoTitle: 'Sam Carty - Software Engineer'
-seoDescription: 'Hi, I’m Sam Carty - a software engineer building helpful apps for everyday life, including Ontime and Park Times. Have a look around or say hello.'
+seoDescription: 'Hi, I’m Sam Carty, a software engineer building helpful apps for everyday life, including Ontime, Park Times and Rail Driver Prep.'
 greeting: 'Hi, I’m Sam Carty.'
 contactPrefix: 'Say hello at'
 email: 'me@samcarty.com'
@@ -11,4 +11,4 @@ socialLinks:
     href: 'https://github.com/SamCarty'
 ---
 
-I’m a software engineer building helpful apps for everyday life.
+Software Engineer building helpful apps for everyday life.

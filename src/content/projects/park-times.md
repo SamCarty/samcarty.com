@@ -7,4 +7,4 @@ links:
     href: 'https://parktimes.co'
 ---
 
-Live queue times for theme parks, so you know which ride to head for next.
+Live queue times for major theme parks worldwide, so you know which ride to head to next.

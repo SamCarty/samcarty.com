@@ -28,9 +28,9 @@ const {
 ---
 
 <article class="project-card">
-  <h2 class="project-title" data-orb-mask data-station={status}>
+  <h3 class="project-title" data-orb-mask data-station={status}>
     {title}
-  </h2>
+  </h3>
   <div class="project-summary" data-orb-mask>
     <SummaryContent />
   </div>
@@ -53,6 +53,11 @@ const {
                 href={link.href}
                 target="_blank"
                 rel="noopener"
+                aria-label={
+                  secondaryLinksLabel
+                    ? `${secondaryLinksLabel.replace(/\bit\b/i, title)} ${link.label}`
+                    : `${title} for ${link.label}`
+                }
               >
                 {link.label}
               </a>

@@ -51,7 +51,10 @@ const renderedExperience = await Promise.all(
         LeadContent={LeadContent}
       />
       <main class="portfolio-main">
-        <section class="projects-section" aria-label="Projects">
+        <section class="projects-section" aria-labelledby="projects-heading">
+          <h2 id="projects-heading" class="visually-hidden">
+            Projects
+          </h2>
           {renderedProjects.map(({ entry, Content }) => (
             <ProjectCard
               title={entry.data.title}
