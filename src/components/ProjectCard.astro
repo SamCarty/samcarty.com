@@ -1,0 +1,40 @@
+---
+import type { AstroComponentFactory } from 'astro/runtime/server/index.js'
+
+interface ProjectLink {
+  label: string
+  href: string
+}
+
+interface Props {
+  title: string
+  status: 'open' | 'soon'
+  statusNote?: string
+  links: ProjectLink[]
+  SummaryContent: AstroComponentFactory
+}
+
+const { title, status, statusNote, links, SummaryContent } = Astro.props
+---
+
+<article class="project-card">
+  <h2 class="project-title" data-orb-mask data-station={status}>
+    {title}
+  </h2>
+  <div class="project-summary" data-orb-mask>
+    <SummaryContent />
+  </div>
+  {links.length > 0 ? (
+    <div class="link-row" data-orb-mask>
+      {links.map((link) => (
+        <a href={link.href}>{link.label}</a>
+      ))}
+    </div>
+  ) : (
+    statusNote && (
+      <p class="project-status" data-orb-mask>
+        {statusNote}
+      </p>
+    )
+  )}
+</article>

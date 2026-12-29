@@ -1,0 +1,27 @@
+---
+interface SocialLink {
+  label: string
+  href: string
+}
+
+interface Props {
+  contactPrefix: string
+  email: string
+  socialLinks: SocialLink[]
+}
+
+const { contactPrefix, email, socialLinks } = Astro.props
+---
+
+<footer class="site-footer">
+  <div class="contact-block">
+    <p class="contact-cta" data-orb-mask>
+      {contactPrefix} <a href={`mailto:${email}`}>{email}</a>
+    </p>
+    <div class="link-row" data-orb-mask>
+      {socialLinks.map((link) => (
+        <a href={link.href}>{link.label}</a>
+      ))}
+    </div>
+  </div>
+</footer>

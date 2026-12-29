@@ -1,36 +1,33 @@
 {
-  "name": "nuxt-app",
+  "name": "samcarty.com",
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "nuxt build",
-    "dev": "nuxt dev",
-    "generate": "nuxt generate",
-    "preview": "nuxt preview",
-    "postinstall": "nuxt prepare",
-    "lint": "pnpm lint:eslint && pnpm lint:prettier",
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "lint": "npm run lint:eslint && npm run lint:prettier",
     "lint:eslint": "eslint .",
-    "lint:prettier": "prettier . --check",
-    "lint:fix": "eslint . --fix && prettier --write --list-different .",
-    "test": "vitest run --project nuxt",
-    "test:build": "vitest run --project build"
+    "lint:prettier": "prettier --check .",
+    "lint:fix": "eslint --fix . && prettier --write .",
+    "test": "vitest run"
   },
   "dependencies": {
-    "@nuxt/eslint": "1.17.0",
-    "@nuxtjs/google-fonts": "3.2.0",
-    "eslint": "^10.16.0",
-    "nuxt": "^4.7.1",
-    "vue": "^3.5.40",
-    "vue-router": "^5.6.0"
+    "@fontsource-variable/schibsted-grotesk": "^6.0.1",
+    "astro": "^7.5.4"
   },
-  "packageManager": "pnpm@11.9.0",
   "devDependencies": {
-    "@nuxt/test-utils": "^4.4.0",
-    "@vue/test-utils": "^2.6.0",
-    "happy-dom": "^21.0.4",
-    "prettier": "^3.10.1",
-    "sass": "^1.108.2",
+    "@astrojs/check": "^0.9.12",
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^24.19.5",
+    "eslint": "^10.17.0",
+    "eslint-plugin-astro": "^3.2.3",
+    "globals": "^17.15.1",
+    "prettier": "^3.10.3",
+    "prettier-plugin-astro": "^1.1.2",
     "typescript": "^6.0.3",
+    "typescript-eslint": "^8.79.0",
     "vitest": "^5.1.2"
   }
 }

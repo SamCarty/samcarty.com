@@ -1,0 +1,87 @@
+---
+import { getCollection, getEntry, render } from 'astro:content'
+import BaseLayout from '../layouts/BaseLayout.astro'
+import HeroHeader from '../components/HeroHeader.astro'
+import ProjectCard from '../components/ProjectCard.astro'
+import ExperienceList from '../components/ExperienceList.astro'
+import SiteFooter from '../components/SiteFooter.astro'
+
+const profileEntry = await getEntry('profile', 'home')
+if (!profileEntry) {
+  throw new Error(
+    'Missing required profile markdown entry: src/content/profile/home.md',
+  )
+}
+const { Content: LeadContent } = await render(profileEntry)
+
+const projectEntries = (await getCollection('projects')).sort(
+  (a, b) => a.data.order - b.data.order,
+)
+const renderedProjects = await Promise.all(
+  projectEntries.map(async (entry) => ({
+    entry,
+    Content: (await render(entry)).Content,
+  })),
+)
+
+const experienceEntries = (await getCollection('experience')).sort(
+  (a, b) => a.data.order - b.data.order,
+)
+const renderedExperience = await Promise.all(
+  experienceEntries.map(async (entry) => ({
+    period: entry.data.period,
+    RoleContent: (await render(entry)).Content,
+  })),
+)
+---
+
+<BaseLayout
+  title={profileEntry.data.seoTitle}
+  description={profileEntry.data.seoDescription}
+>
+  <div class="portfolio-stage" data-ambient-stage>
+    <canvas
+      class="portfolio-canvas"
+      data-ambient-canvas
+      aria-hidden="true"
+    ></canvas>
+    <div class="portfolio-container">
+      <HeroHeader
+        greeting={profileEntry.data.greeting}
+        LeadContent={LeadContent}
+      />
+      <main class="portfolio-main">
+        <section class="projects-section" aria-label="Projects">
+          {renderedProjects.map(({ entry, Content }) => (
+            <ProjectCard
+              title={entry.data.title}
+              status={entry.data.status}
+              statusNote={entry.data.statusNote}
+              links={entry.data.links}
+              SummaryContent={Content}
+            />
+          ))}
+        </section>
+        <ExperienceList items={renderedExperience} />
+      </main>
+      <SiteFooter
+        contactPrefix={profileEntry.data.contactPrefix}
+        email={profileEntry.data.email}
+        socialLinks={profileEntry.data.socialLinks}
+      />
+    </div>
+  </div>
+</BaseLayout>
+
+<script>
+  import { mountAmbientTrack } from '../scripts/ambient-track'
+
+  const stage = document.querySelector<HTMLElement>('[data-ambient-stage]')
+  const canvas = document.querySelector<HTMLCanvasElement>(
+    '[data-ambient-canvas]',
+  )
+
+  if (stage && canvas) {
+    mountAmbientTrack(stage, canvas)
+  }
+</script>

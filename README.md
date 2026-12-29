@@ -1,65 +1,28 @@
 # samcarty.com
 
-Look at the [Nuxt documentation](https://nuxt.com/docs/getting-started/introduction) to learn more.
+Personal portfolio website built with [Astro](https://astro.build/) and Markdown Content Collections.
 
-## Setup
+## Content
 
-Make sure to install dependencies:
+All portfolio copy is authored as Markdown files validated by Zod schemas in `src/content.config.ts`:
 
-```bash
-pnpm install
-```
+- `src/content/profile/home.md` — site metadata, hero greeting/lead, and contact links
+- `src/content/projects/*.md` — featured projects (`open` or `soon` track stops)
+- `src/content/experience/*.md` — work experience timeline entries
 
-## Development Server
-
-Start the development server on `http://localhost:3000`:
+## Commands
 
 ```bash
-pnpm dev
+npm install        # Install dependencies
+npm run dev        # Start local Astro dev server
+npm run build      # Build static site into ./dist
+npm run preview    # Preview the built site locally
+npm run check      # Run Astro and TypeScript typechecks
+npm run lint       # Run ESLint and Prettier checks
+npm run lint:fix   # Auto-fix lint and formatting issues
+npm test           # Verify the generated static build
 ```
-
-## Production
-
-Build the application for production:
-
-```bash
-pnpm build
-```
-
-Locally preview production build:
-
-```bash
-pnpm preview
-```
-
-Generate the static site HTML files:
-
-```bash
-pnpm generate
-```
-
-## Testing
-
-Run the component tests:
-
-```bash
-pnpm test
-```
-
-Check the generated static site (generate it first):
-
-```bash
-pnpm generate
-pnpm test:build
-```
-
-GitHub Actions runs lint and both sets of tests on pull requests
-(`.github/workflows/ci.yaml`). The deploy workflow runs the same checks first
-and only deploys if they pass. To stop a failing pull request being
-merged, mark the `test` check as required in the repository's branch settings.
 
 ## Deployment
 
-Deployment is handled through GitHub Actions where the site is statically built and hosted on GitHub pages.
-
-Configuration for this can be found in `.github/workflows/deploy.yaml`.
+GitHub Actions builds the static site and deploys `./dist` to GitHub Pages (`.github/workflows/deploy.yaml`) after CI checks pass (`.github/workflows/ci.yaml`).
