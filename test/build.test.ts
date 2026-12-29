@@ -51,8 +51,35 @@ describe('generated Astro site', () => {
       '.nojekyll',
       'robots.txt',
       'favicon.ico',
+      'favicon-32px.png',
+      'favicon-192px.png',
+      'apple-touch-icon.png',
     ]) {
       expect(existsSync(join(distDir, staticPath)), staticPath).toBe(true)
     }
+
+    // Icon links in HTML resolve to published files
+    const indexHtml = readDist('index.html')
+    const iconHrefs = [
+      ...indexHtml.matchAll(
+        /<link[^>]*rel="[^"]*icon[^"]*"[^>]*href="\/([^"]+)"/g,
+      ),
+    ].map((match) => match[1])
+    expect(iconHrefs.length).toBeGreaterThan(0)
+    for (const href of iconHrefs) {
+      expect(existsSync(join(distDir, href)), href).toBe(true)
+    }
+  })
+
+  it('publishes custom 404 page and /ontime privacy redirect', () => {
+    const notFoundHtml = readDist('404.html')
+    expect(notFoundHtml).toContain('<meta name="robots" content="noindex">')
+    expect(notFoundHtml).toMatch(/<a[^>]*href="\/"/)
+
+    const ontimeRedirectHtml = readDist('ontime/index.html')
+    expect(ontimeRedirectHtml).toContain(
+      '<meta http-equiv="refresh" content="0;url=https://getontime.uk/privacy">',
+    )
+    expect(ontimeRedirectHtml).toContain('href="https://getontime.uk/privacy"')
   })
 })

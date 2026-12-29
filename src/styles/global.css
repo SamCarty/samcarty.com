@@ -218,6 +218,20 @@
     line-height: 1.24;
     letter-spacing: -0.022em;
   }
+
+  .not-found-main {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: clamp(0.75rem, 1.5vw, 1.5rem);
+    max-inline-size: 62.5rem;
+  }
+
+  .not-found-code {
+    font-weight: 500;
+    color: var(--color-accent);
+    letter-spacing: 0.04em;
+  }
 }
 
 @media (max-width: 699px) {
