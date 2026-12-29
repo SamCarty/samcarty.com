@@ -152,15 +152,18 @@
   }
 
   .experience-list {
-    display: flex;
-    flex-direction: column;
-    gap: var(--experience-gap);
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr);
+    column-gap: 1.5rem;
+    row-gap: var(--experience-gap);
   }
 
   .experience-entry {
+    grid-column: 1 / -1;
     display: grid;
-    grid-template-columns: 10.625rem minmax(0, 1fr);
-    column-gap: 1.5rem;
+    grid-template-columns: 10em minmax(0, 1fr);
+    grid-template-columns: subgrid;
+    column-gap: inherit;
     row-gap: 0;
   }
 
@@ -199,6 +202,7 @@
   }
 
   @layer components {
+    .experience-list,
     .experience-entry {
       grid-template-columns: minmax(0, 1fr);
     }
