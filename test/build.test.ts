@@ -56,6 +56,7 @@ describe('generated Astro site', () => {
       '.nojekyll',
       'robots.txt',
       'favicon.ico',
+      'favicon.svg',
       'favicon-32px.png',
       'favicon-192px.png',
       'apple-touch-icon.png',
