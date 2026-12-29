@@ -13,7 +13,10 @@ interface Props {
 const { items } = Astro.props
 ---
 
-<section aria-label="Experience">
+<section class="experience-section" aria-labelledby="experience-heading">
+  <h2 id="experience-heading" class="experience-heading" data-orb-mask>
+    Where I’ve Worked
+  </h2>
   <dl class="experience-list">
     {items.map(({ period, RoleContent }) => (
       <div class="experience-entry">

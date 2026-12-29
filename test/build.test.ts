@@ -29,9 +29,15 @@ describe('generated Astro site', () => {
     expect(html).toContain('data-station="soon"')
 
     // Experience rendered from src/content/experience/*.md
+    expect(html).toMatch(
+      /<h2[^>]*id="experience-heading"[^>]*>\s*Where I’ve Worked\s*<\/h2>/,
+    )
+    expect(html).not.toMatch(/id="experience-heading"[^>]*data-station=/)
     expect(html).toContain('2023 to present')
-    expect(html).toContain('2020 to 2023')
-    expect(html).toContain('Find Others')
+    expect(html).toContain('2021 to 2023')
+    expect(html).toContain('Developer at Find Others')
+    expect(html).toContain('2020 to 2021')
+    expect(html).toContain('Junior developer at Glow Labs')
 
     // Contact links
     expect(html).toContain('<a href="mailto:me@samcarty.com">')
