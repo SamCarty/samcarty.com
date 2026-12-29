@@ -6,7 +6,7 @@ contactPrefix: 'Say hello at'
 email: 'me@samcarty.com'
 socialLinks:
   - label: 'LinkedIn'
-    href: 'https://www.linkedin.com/in/sam-carty-234923111/'
+    href: 'https://www.linkedin.com/in/sam-carty/'
   - label: 'GitHub'
     href: 'https://github.com/SamCarty'
 ---
