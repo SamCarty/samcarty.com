@@ -1,0 +1,34 @@
+---
+import BrandMark from './BrandMark.astro'
+
+interface SocialLink {
+  label: string
+  href: string
+}
+
+interface Props {
+  contactPrefix: string
+  email: string
+  socialLinks: SocialLink[]
+}
+
+const { contactPrefix, email, socialLinks } = Astro.props
+---
+
+<footer class="site-footer">
+  <div class="contact-block">
+    <p class="contact-cta" data-orb-mask>
+      {contactPrefix} <a href={`mailto:${email}`}>{email}</a>
+    </p>
+    <div class="link-row" data-orb-mask>
+      {socialLinks.map((link) => (
+        <a href={link.href} target="_blank" rel="noopener">
+          {link.label}
+        </a>
+      ))}
+    </div>
+  </div>
+  <a class="footer-mark" href="#top" aria-label="Back to top" data-orb-mask>
+    <BrandMark class="footer-mark-icon" />
+  </a>
+</footer>

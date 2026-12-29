@@ -1,0 +1,19 @@
+---
+import type { AstroComponentFactory } from 'astro/runtime/server/index.js'
+
+interface Props {
+  greeting: string
+  LeadContent: AstroComponentFactory
+}
+
+const { greeting, LeadContent } = Astro.props
+---
+
+<header class="hero-header">
+  <h1 class="hero-title" data-orb-mask>
+    {greeting}
+  </h1>
+  <div class="hero-lead" data-orb-mask>
+    <LeadContent />
+  </div>
+</header>

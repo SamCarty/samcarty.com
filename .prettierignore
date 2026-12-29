@@ -1,11 +1,4 @@
-# pnpm
-node_modules
-pnpm-lock.yaml
-
-# nuxt
-.nuxt
-dist
-
-# custom subsites
-public/codenamemachine
-public/ontime
+dist/
+.astro/
+node_modules/
+package-lock.json

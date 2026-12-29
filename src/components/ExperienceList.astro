@@ -1,0 +1,32 @@
+---
+import type { AstroComponentFactory } from 'astro/runtime/server/index.js'
+
+interface ExperienceItem {
+  period: string
+  RoleContent: AstroComponentFactory
+}
+
+interface Props {
+  items: ExperienceItem[]
+}
+
+const { items } = Astro.props
+---
+
+<section class="experience-section" aria-labelledby="experience-heading">
+  <h2 id="experience-heading" class="experience-heading" data-orb-mask>
+    Where I’ve worked
+  </h2>
+  <dl class="experience-list">
+    {items.map(({ period, RoleContent }) => (
+      <div class="experience-entry">
+        <dt class="experience-period" data-orb-mask>
+          {period}
+        </dt>
+        <dd data-orb-mask>
+          <RoleContent />
+        </dd>
+      </div>
+    ))}
+  </dl>
+</section>

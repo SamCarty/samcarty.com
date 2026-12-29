@@ -1,0 +1,46 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro'
+---
+
+<BaseLayout
+  title="Page not found - Sam Carty"
+  description="This page could not be found."
+  noindex
+>
+  <div class="portfolio-stage" data-ambient-stage>
+    <canvas
+      class="portfolio-canvas"
+      data-ambient-canvas
+      aria-hidden="true"
+    ></canvas>
+    <div class="portfolio-container">
+      <main class="not-found-main">
+        <p class="not-found-code" data-orb-mask>
+          404
+        </p>
+        <h1 class="hero-title" data-orb-mask>
+          Page not found.
+        </h1>
+        <p class="hero-lead" data-orb-mask>
+          The page you’re looking for doesn’t exist or has moved.
+        </p>
+        <div class="link-row" data-orb-mask>
+          <a href="/">Back home</a>
+        </div>
+      </main>
+    </div>
+  </div>
+</BaseLayout>
+
+<script>
+  import { mountAmbientTrack } from '../scripts/ambient-track'
+
+  const stage = document.querySelector<HTMLElement>('[data-ambient-stage]')
+  const canvas = document.querySelector<HTMLCanvasElement>(
+    '[data-ambient-canvas]',
+  )
+
+  if (stage && canvas) {
+    mountAmbientTrack(stage, canvas)
+  }
+</script>
