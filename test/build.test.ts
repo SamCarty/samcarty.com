@@ -11,13 +11,13 @@ describe('generated Astro site', () => {
     const html = readDist('index.html')
 
     expect(html).toMatch(/<html[^>]*lang="en"/)
-    expect(html).toMatch(/<title>Sam Carty \| Software Engineer<\/title>/)
+    expect(html).toMatch(/<title>Sam Carty — Software Engineer<\/title>/)
     expect(html).toMatch(
       /<meta name="description" content="[^"]*software engineer/,
     )
-    expect(html).toContain('Hi, I’m Sam Carty,')
+    expect(html).toContain('Hi, I’m Sam Carty.')
     expect(html).toContain(
-      'a software engineer who builds apps people actually use.',
+      'I’m a software engineer building helpful apps for everyday life.',
     )
 
     // Projects rendered from src/content/projects/*.md
@@ -37,7 +37,7 @@ describe('generated Astro site', () => {
     expect(html).toContain('2021 to 2023')
     expect(html).toContain('Developer at Find Others')
     expect(html).toContain('2020 to 2021')
-    expect(html).toContain('Junior developer at Glow Labs')
+    expect(html).toContain('Junior Developer at Glow Labs')
 
     // Contact links
     expect(html).toContain('<a href="mailto:me@samcarty.com">')
